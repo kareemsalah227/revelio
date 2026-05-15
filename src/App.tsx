@@ -127,7 +127,9 @@ const App = () => {
         <header className="mb-4 flex items-start justify-between gap-4">
           <div>
             <h1 className="mt-1 text-2xl font-semibold text-slate-900">Revelio</h1>
-            <p className="text-sm font-semibold text-slate-500">Symptom tracker</p>
+            <p className="text-sm font-semibold text-slate-500">
+              Symptom tracker - <a href="/about.html">How to use?</a>
+            </p>
           </div>
           <span className="inline-flex items-center gap-2 rounded-md border border-emerald-200 bg-emerald-50 px-2.5 py-1.5 text-xs font-medium text-emerald-700">
             <ShieldCheck className="h-3.5 w-3.5" />
@@ -188,7 +190,7 @@ const App = () => {
             Created by <a href="https://kareemo.dev/">Kareem</a>.
           </p>
           <p>
-            Privacy policy: <a href="/privacy.html">view details</a>.
+            <a href="/about.html">About</a> · <a href="/privacy.html">Privacy policy</a>
           </p>
         </footer>
 
