@@ -2,8 +2,6 @@ import type { BeforeSendEvent } from "@vercel/analytics/react";
 
 const ANALYTICS_DISABLE_KEY = "va-disable";
 
-export const analyticsOptOutKey = ANALYTICS_DISABLE_KEY;
-
 export const beforeSendAnalytics = (event: BeforeSendEvent) => {
   if (typeof window !== "undefined" && localStorage.getItem(ANALYTICS_DISABLE_KEY)) {
     return null;
