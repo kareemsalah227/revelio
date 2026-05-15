@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="robots" content="index,follow" />
+    <title>Privacy Policy | Revelio</title>
+    <meta
+      name="description"
+      content="Privacy policy for Revelio, the IBS symptom and food tracker created by Kareem."
+    />
+    <link rel="canonical" href="https://revelio.kareemo.dev/privacy.html" />
+    <style>
+      :root {
+        font-family: "Avenir Next", "Segoe UI", sans-serif;
+        background: #fffdf7;
+        color: #3f3426;
+      }
+      body {
+        margin: 0;
+        background:
+          radial-gradient(circle at top, rgba(253, 224, 171, 0.65), transparent 30%),
+          linear-gradient(180deg, #fffef8 0%, #fff9ef 42%, #f8f4ea 100%);
+      }
+      main {
+        width: min(100%, 760px);
+        margin: 0 auto;
+        padding: 24px 18px 48px;
+      }
+      section {
+        border: 1px solid rgba(255, 255, 255, 0.7);
+        border-radius: 8px;
+        background: rgba(255, 255, 255, 0.82);
+        box-shadow: 0 20px 50px rgba(182, 150, 104, 0.12);
+        backdrop-filter: blur(10px);
+        padding: 20px;
+        margin-bottom: 16px;
+      }
+      h1, h2 {
+        margin-top: 0;
+      }
+      p, li {
+        color: #5f5244;
+        line-height: 1.55;
+      }
+      a {
+        color: #9a5c1f;
+      }
+      button {
+        font: inherit;
+        border-radius: 6px;
+        border: 1px solid #e7e2d7;
+        background: white;
+        color: #3f3426;
+        padding: 12px 14px;
+        cursor: pointer;
+        margin-right: 8px;
+        margin-bottom: 8px;
+      }
+      .status {
+        color: #a16207;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <section>
+        <p>Revelio</p>
+        <h1>Privacy Policy</h1>
+        <p>
+          Revelio is a symptom and food logging app created by
+          <a href="https://kareemo.dev/">Kareem</a>.
+        </p>
+        <p>
+          This page explains what data the app stores locally on your device and what limited usage analytics may be processed when the app is deployed publicly.
+        </p>
+      </section>
+
+      <section>
+        <h2>1. Health logs you enter</h2>
+        <p>
+          The app stores the symptom and food entries you create directly in your browser on your device. This includes timestamps, food text, and symptom selections such as diarrhea, nausea, acne flare, and bad sleep.
+        </p>
+        <p>
+          These logs are stored locally in your browser using IndexedDB. They are not sent to a backend by the app itself.
+        </p>
+      </section>
+
+      <section>
+        <h2>2. CSV export and import</h2>
+        <p>
+          If you use the CSV export feature, a file containing your health logs is generated on your device. If you import a CSV file, its contents are read by the app and written into local browser storage on your device.
+        </p>
+      </section>
+
+      <section>
+        <h2>3. Optional website usage analytics</h2>
+        <p>
+          When Revelio is deployed on Vercel with Vercel Web Analytics enabled, limited website usage data may be processed to understand aggregate traffic and usage patterns such as visits, top pages, rough geographic distribution, device type, browser, and referrers.
+        </p>
+        <p>
+          According to Vercel's documentation, Vercel Web Analytics does not use cookies for this purpose and uses anonymized, aggregated data. Vercel also describes visitor identification as a request-derived hash that resets after 24 hours.
+        </p>
+        <p>
+          The app is configured not to send your symptom entries or food log content as analytics events. Query strings are stripped before analytics events are sent.
+        </p>
+        <p>
+          More about Vercel's analytics and privacy:
+          <a href="https://vercel.com/docs/analytics">Web Analytics docs</a>,
+          <a href="https://vercel.com/docs/analytics/privacy-policy">privacy and compliance docs</a>.
+        </p>
+      </section>
+
+      <section>
+        <h2>6. Contact</h2>
+        <p>
+          For project information, visit <a href="https://kareemo.dev/">kareemo.dev</a>.
+        </p>
+        <p>
+          Return to <a href="/">Revelio</a>.
+        </p>
+      </section>
+
+      <script>
+        const key = "va-disable";
+        const status = document.getElementById("status");
+        const updateStatus = () => {
+          const disabled = localStorage.getItem(key);
+          status.textContent = disabled
+            ? "Optional analytics are disabled on this device."
+            : "Optional analytics are enabled on this device.";
+        };
+
+        document.getElementById("disable").addEventListener("click", () => {
+          localStorage.setItem(key, "1");
+          updateStatus();
+        });
+
+        document.getElementById("enable").addEventListener("click", () => {
+          localStorage.removeItem(key);
+          updateStatus();
+        });
+
+        updateStatus();
+      </script>
+    </main>
+  </body>
+</html>
